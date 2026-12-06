@@ -52,11 +52,15 @@ Towns follow the member list of the [Southeastern Connecticut Council of Governm
 
 State agency records are under [state/](state).
 
-## Contributing a record
+## Add your own records
 
-1. Copy [templates/request.md](templates/request.md) into a new folder named `YYYY-MM-DD_subject` under the right town or agency.
-2. Add the records as received. Remove your own name, email, phone and address; leave everything else as produced.
-3. Generate checksums: `sha256sum * > SHA256SUMS` (run inside the folder, after the last file is added).
-4. Open a pull request.
+Got FOIA records from a southeastern Connecticut town or a state agency? You can add them right from the GitHub website. You don't need to code. **[Step-by-step guide →](CONTRIBUTING.md)**
+
+The short version:
+
+1. Remove your personal information from the documents.
+2. Make a new folder under your town, named `YYYY-MM-DD_subject`.
+3. Fill in the [request form](templates/request.md) and upload your documents.
+4. Open a pull request. We review it, add checksums, and merge it.
 
 Related: [East Lyme records archive](https://github.com/GU57AV/east-lyme-records)
