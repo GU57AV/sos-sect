@@ -6,7 +6,7 @@ Got records back from a town or the state? You can add them here. You don't need
 
 1. Make a free GitHub account at [github.com/signup](https://github.com/signup), if you don't have one.
 2. Remove your own name, email, phone, address and signature from the documents (see the privacy section below).
-3. Open the **[upload form](../../issues/new?template=submit-records.yml)**.
+3. Open the **[upload form](https://github.com/GU57AV/sos-sect/issues/new?template=submit-records.yml)**.
 4. Pick your town, fill in the boxes, and drag your files into the **Documents** box. Wait for each file to finish uploading.
 5. Click **Submit**.
 
@@ -92,4 +92,4 @@ That's it. You're done.
 
 ## Questions
 
-Not sure about something? Open an [issue](../../issues) and ask, or open the pull request with what you have and say what you're unsure about. A half-finished pull request is fine. We can help finish it.
+Not sure about something? Open an [issue](https://github.com/GU57AV/sos-sect/issues) and ask, or open the pull request with what you have and say what you're unsure about. A half-finished pull request is fine. We can help finish it.

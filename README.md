@@ -56,7 +56,7 @@ State agency records are under [state/](state).
 
 Got FOIA records from a southeastern Connecticut town or a state agency? Add them here.
 
-**Easiest way: [use the upload form →](../../issues/new?template=submit-records.yml)**
+**Easiest way: [use the upload form →](https://github.com/GU57AV/sos-sect/issues/new?template=submit-records.yml)**
 
 1. Remove your name, email, phone and address from the documents.
 2. Open the form, pick your town, and fill in a few details.
