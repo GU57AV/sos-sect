@@ -1,6 +1,24 @@
 # How to add your FOIA documents
 
-Got records back from a town or the state? You can add them here. You don't need to know how to code. Everything happens on the GitHub website, and nothing goes live until someone reviews it.
+Got records back from a town or the state? You can add them here. You don't need to know how to code.
+
+## The easy way: the upload form
+
+1. Make a free GitHub account at [github.com/signup](https://github.com/signup), if you don't have one.
+2. Remove your own name, email, phone, address and signature from the documents (see the privacy section below).
+3. Open the **[upload form](../../issues/new?template=submit-records.yml)**.
+4. Pick your town, fill in the boxes, and drag your files into the **Documents** box. Wait for each file to finish uploading.
+5. Click **Submit**.
+
+That's all. A volunteer checks it and files it in the archive, and you'll get an email when it's done.
+
+**One thing to know:** what you submit on the form is public right away, before anyone reviews it. Take your personal information out first.
+
+---
+
+## The other way: a pull request
+
+If you'd rather nothing be public until it's reviewed, or you're comfortable with GitHub, you can send a pull request instead. The rest of this guide walks through it.
 
 It works like handing in a paper for review. You make your own copy of the archive, add your documents to the copy, and then ask for them to be added to the real one. That request is called a **pull request**.
 

@@ -1,0 +1,120 @@
+name: Submit FOIA records
+description: Upload records you got from a town or state agency. No coding needed.
+title: "Records: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## ⚠️ Read this first: what you post here is public right away
+
+        Anything you type or upload on this form can be seen by anyone **as soon as you click Submit**, even before we review it.
+
+        **Before uploading, remove your own personal information from the documents:** your name, email, phone number, home address and signature. Cover them up, or replace them with `[requester]`. In a PDF, also check File → Properties and clear the "Author" field if it shows your name.
+
+        If the records contain **someone else's** private information (like a Social Security number, medical information, or a private person's home address), don't upload them. Submit the form without files and say what you found, and we'll work out what to do.
+
+        After you submit, a volunteer reviews your submission and adds it to the archive. You'll get an email when it's done.
+
+  - type: dropdown
+    id: town
+    attributes:
+      label: Town or agency type
+      description: Which government sent you these records?
+      options:
+        - Bozrah
+        - Colchester
+        - East Lyme
+        - Franklin
+        - Griswold
+        - Groton (City)
+        - Groton (Town)
+        - Jewett City (Borough)
+        - Lebanon
+        - Ledyard
+        - Lisbon
+        - Montville
+        - New London
+        - North Stonington
+        - Norwich
+        - Preston
+        - Salem
+        - Sprague
+        - Stonington (Town)
+        - Stonington (Borough)
+        - Waterford
+        - Windham
+        - State agency (CTDOT, OPM, etc.)
+        - Other (not listed)
+    validations:
+      required: true
+
+  - type: input
+    id: agency
+    attributes:
+      label: Agency or department
+      description: Who did you send the request to?
+      placeholder: "e.g. East Lyme Police Department, Town Clerk, CTDOT"
+    validations:
+      required: true
+
+  - type: input
+    id: subject
+    attributes:
+      label: What the records are about
+      description: A few words. This becomes part of the folder name.
+      placeholder: "e.g. speed camera contract"
+    validations:
+      required: true
+
+  - type: input
+    id: date_requested
+    attributes:
+      label: Date you sent the request
+      description: Use YYYY-MM-DD if you can (for example 2026-08-27). An approximate date is fine.
+      placeholder: "2026-08-27"
+    validations:
+      required: true
+
+  - type: input
+    id: date_answered
+    attributes:
+      label: Date you got the records
+      placeholder: "2026-09-08"
+
+  - type: input
+    id: tracking
+    attributes:
+      label: Tracking or reference number
+      description: Only if the agency gave you one.
+
+  - type: textarea
+    id: request_text
+    attributes:
+      label: Your request
+      description: Paste what you asked for, with your name, email and address removed. A short summary is fine too.
+
+  - type: textarea
+    id: response_summary
+    attributes:
+      label: What they sent back
+      description: Anything worth knowing, such as "they withheld two pages" or "they said no records exist for item 3."
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Documents
+      description: "**Drag your PDFs (or other files) into this box.** Wait until each one finishes uploading and shows as a link before you click Submit. Maximum 25 MB per file."
+      placeholder: Drop files here
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: I removed my own name, email, phone, address and signature from the documents and from this form.
+          required: true
+        - label: Apart from that, the documents are exactly as the agency sent them.
+          required: true

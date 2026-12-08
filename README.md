@@ -54,13 +54,16 @@ State agency records are under [state/](state).
 
 ## Add your own records
 
-Got FOIA records from a southeastern Connecticut town or a state agency? You can add them right from the GitHub website. You don't need to code. **[Step-by-step guide →](CONTRIBUTING.md)**
+Got FOIA records from a southeastern Connecticut town or a state agency? Add them here.
 
-The short version:
+**Easiest way: [use the upload form →](../../issues/new?template=submit-records.yml)**
 
-1. Remove your personal information from the documents.
-2. Make a new folder under your town, named `YYYY-MM-DD_subject`.
-3. Fill in the [request form](templates/request.md) and upload your documents.
-4. Open a pull request. We review it, add checksums, and merge it.
+1. Remove your name, email, phone and address from the documents.
+2. Open the form, pick your town, and fill in a few details.
+3. Drag your files in and click **Submit**.
+
+A volunteer reviews it and files it in the archive. You'll need a free GitHub account. Anything you submit is public right away, so remove your personal information first.
+
+If you know GitHub, you can also open a pull request yourself: see the [step-by-step guide](CONTRIBUTING.md).
 
 Related: [East Lyme records archive](https://github.com/GU57AV/east-lyme-records)

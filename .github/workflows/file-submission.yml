@@ -1,0 +1,76 @@
+name: File approved submission
+
+# When a maintainer adds the "approved" label to a "Submit FOIA records" issue,
+# file the attached records into the archive and open a pull request for review.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: file-submission-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  file:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.body, '### Town or agency type')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the folder from the issue
+        id: build
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+        run: |
+          BRANCH="submission/issue-${ISSUE_NUMBER}"
+          git switch -c "$BRANCH"
+          python3 -I .github/scripts/file_submission.py
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Commit, push and open a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          BRANCH: ${{ steps.build.outputs.branch }}
+          FOLDER: ${{ steps.build.outputs.folder }}
+          SUBJECT: ${{ steps.build.outputs.subject }}
+          COUNT: ${{ steps.build.outputs.count }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add submitted records: ${SUBJECT} (#${ISSUE_NUMBER})"
+          git push --force -u origin "$BRANCH"
+          BODY=$(printf '%s\n' \
+            "Records submitted by @${ISSUE_AUTHOR} in #${ISSUE_NUMBER}, filed in \`${FOLDER}\` (${COUNT} file(s))." \
+            "" \
+            "**Before merging, check:**" \
+            "- [ ] No personal information about the requester (name, email, phone, address, signature, PDF Author field)" \
+            "- [ ] No one else's private information (SSNs, medical details, private home addresses)" \
+            "- [ ] Right town or agency folder, and the folder name makes sense" \
+            "- [ ] \`request.md\` reads correctly; add file descriptions if useful" \
+            "" \
+            "Closes #${ISSUE_NUMBER}")
+          if gh pr view "$BRANCH" >/dev/null 2>&1; then
+            URL=$(gh pr view "$BRANCH" --json url -q .url)
+          else
+            URL=$(gh pr create --base main --head "$BRANCH" --title "Records: ${SUBJECT}" --body "$BODY")
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body "Thanks! Your records have been filed for review here: ${URL}. This issue will close automatically when they're added to the archive."
+
+      - name: Report a problem on the issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Automatic filing didn't work for this submission ([details](${RUN_URL})). A maintainer will take a look. To retry after fixing the form, remove and re-add the \`approved\` label."
