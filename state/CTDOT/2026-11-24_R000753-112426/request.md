@@ -5,7 +5,7 @@
 | Agency | Connecticut Department of Transportation (CTDOT), Office of the State Traffic Administration (OSTA) |
 | Tracking no. | R000753-112426 |
 | Date requested | 2026-11-24 |
-| Date(s) answered | 2026-12 (email response) |
+| Date(s) answered | 2026-12-01 (email response) |
 | Status | Answered; follow-up sent asking CTDOT to correct item 3(b) |
 | Redactions by requester | Requester's name only ("Dear [requester]") |
 
